@@ -145,8 +145,8 @@ missions (95% CI 86.6% to 87.8%) deliver at least one wrong result.
 switchover. One processor is powered and the others are not. When the active
 one dies, the next is switched on in index order, and the active one
 self-checks, as in standby simplex. Here it has three strings, on the same
-hardware as TMR. An unpowered spare ages more slowly than a powered one, but
-the rate is not known, so it is swept. A rate of 1.0 means a cold spare ages
+hardware as TMR. An unpowered spare ages more slowly than a powered one, and
+the sweep covers that rate. A rate of 1.0 means a cold spare ages
 as fast as a powered one, which makes cold standby the same as standby simplex.
 
 <picture>
