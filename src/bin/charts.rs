@@ -330,7 +330,7 @@ fn ground_chart(t: &Theme, pts: &[GroundPoint]) -> String {
     );
     s += "<text class=\"title\" x=\"0\" y=\"24\">What autonomy adds, by how long ground support lasts</text>";
     s += "<text class=\"sub\" x=\"0\" y=\"47\">Shrinking quorum vs fixed TMR with a ground team that commands the same fallback. At 0, there is none.</text>";
-    s += "<text class=\"sub\" x=\"0\" y=\"66\">Answer time barely matters: 1 day and 6 months give the same result. Band: 95% CI.</text>";
+    s += "<text class=\"sub\" x=\"0\" y=\"66\">A slow answer costs little. 1 day and 6 months give the same result. Band: 95% CI.</text>";
 
     for i in 0..=4 {
         let v = lo + (hi - lo) * i as f64 / 4.0;
@@ -820,7 +820,7 @@ fn cold_chart(t: &Theme, pts: &[ColdPoint], shrink_ref: f64, simplex_ref: f64) -
     );
     s += "<text class=\"title\" x=\"0\" y=\"24\">Cold standby, by how fast an unpowered spare ages</text>";
     s += "<text class=\"sub\" x=\"0\" y=\"47\">Useful work vs fixed TMR, same hardware. At 1.0 a cold spare ages as fast as a powered one.</text>";
-    s += "<text class=\"sub\" x=\"0\" y=\"66\">The aging rate is swept, not measured. Band: 95% CI.</text>";
+    s += "<text class=\"sub\" x=\"0\" y=\"66\">The chart sweeps the aging rate from 0.1 to 1.0. Band: 95% CI.</text>";
 
     let steps = ((hi - lo) / 0.2).round() as usize;
     for i in 0..=steps {
