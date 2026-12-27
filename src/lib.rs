@@ -197,7 +197,7 @@ pub fn risk_ci<R: AsRef<[Outcome]>>(r: &[R], p: usize, seed: u64) -> (f64, (f64,
 pub fn break_even_years<R: AsRef<[Outcome]>>(r: &[R], idx: &[usize], a: usize, b: usize) -> Option<f64> {
     let extra_wrong = sum_at(r, idx, a, |o| o.wrong_days as f64) - sum_at(r, idx, b, |o| o.wrong_days as f64);
     let extra_work = sum_at(r, idx, a, |o| o.useful_days) - sum_at(r, idx, b, |o| o.useful_days);
-    (extra_wrong > 0.0).then(|| extra_work / extra_wrong / DAYS_PER_YEAR)
+    (extra_wrong > 0.0).then_some(extra_work / extra_wrong / DAYS_PER_YEAR)
 }
 
 /// One point on the ground curve: support lasting `ground_years`, a fallback
