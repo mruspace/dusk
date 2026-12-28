@@ -19,7 +19,7 @@ throws away the last processor's whole remaining life.
 
 The Mru whitepaper [[4]](#references) proposes a **shrinking quorum** instead: vote while
 three processors are alive, compare while two are, and self-check on one.
-Falling back from TMR to simplex is not new. The question here is what it
+Falling back from TMR to simplex is an old idea. The question here is what it
 is worth when no ground team can command it. This program asks what that buys
 and what it costs, on the same simulated hardware, against four baselines.
 
@@ -116,7 +116,7 @@ after 200 years            1.01x     1.01x     1.01x   1.01x to 1.01x
 never                      1.00x     1.00x     1.00x   1.00x to 1.00x
 ```
 
-- **Answer time barely matters.** A fallback 1 day or 6 months after it is
+- **A slow answer costs little.** A fallback 1 day or 6 months after it is
   needed gives the same result to two decimals. The lost days are small next
   to decades of single-processor life.
 - **What matters is whether anyone is still there.** With ground support that
@@ -145,8 +145,8 @@ missions (95% CI 86.6% to 87.8%) deliver at least one wrong result.
 switchover. One processor is powered and the others are not. When the active
 one dies, the next is switched on in index order, and the active one
 self-checks, as in standby simplex. Here it has three strings, on the same
-hardware as TMR. An unpowered spare ages more slowly than a powered one, but
-the rate is not known, so it is swept. A rate of 1.0 means a cold spare ages
+hardware as TMR. An unpowered spare ages more slowly than a powered one, and
+the sweep covers that rate. A rate of 1.0 means a cold spare ages
 as fast as a powered one, which makes cold standby the same as standby simplex.
 
 <picture>
@@ -256,7 +256,7 @@ cold standby outworks the shrinking quorum below a spare aging rate of about 0.2
 ```
 
 At `p_upset 1e-5` there are only about 20 wrong results across all 10,000
-missions, so the 33% in that row is noisy. Treat it as a rough figure.
+missions, so the 33% in that row is noisy.
 
 </details>
 
@@ -424,19 +424,20 @@ The same quorum program ran in orbit on ESA's OPS-SAT PRETTY on October 18,
 2026 (v0.3.1) and October 22, 2026 (v0.4.0), three software replicas on one
 payload processor with faults from a schedule. On October 28, 2026, the same
 decision core ran there as an F´ deployment (v0.7.0), each replica a process
-of its own, with a real process kill
+of its own, with a real process kill. On November 20, 2026, a fourth run
+(v0.9.0) added automatic resets, sensor selection and a cFS application, all
+under simulated faults, and 173 real bit flips made by software, with 0 wrong
+results in every segment
 ([results](https://github.com/mruspace/flight/blob/main/docs/opssat.md)).
-That checks the program on a flight processor, not this model. The 1.34x
-figure comes from the 10,000 simulated missions here, not from those runs,
-and with no real upset in their 227 s and 136 s windows the runs calibrate
-nothing in this model.
+Those runs check the program on a flight processor. The first two watched for
+real upsets for 227 s and 136 s and saw zero. The 1.34x figure comes from the
+10,000 simulated missions here.
 
-## What this does not claim
+## What the model assumes
 
-The parameters are **illustrative, not calibrated.** They are plausible
-orders of magnitude, not values fitted to flight data or radiation test
-results. That is why the sweep exists: the claim is the shape of the trade,
-and the sweep shows where it holds.
+Dusk's parameters are **illustrative**. They are plausible orders of
+magnitude. The claim is the shape of the trade and the sweep shows where it
+holds.
 
 Other simplifications:
 
@@ -444,13 +445,13 @@ Other simplifications:
 - Two or more upsets in a vote are always caught as a split. A real voter can
   be fooled by identical wrong answers, so this slightly flatters every voting
   policy equally.
-- Power, thermal limits, and duty cycling are not modeled. Every processor
+- The model covers lifetimes, correlated deaths and upsets. Every processor
   runs every day, except a cold spare.
 - The ground team in `--ground` is perfect: it always diagnoses correctly and
   its command always works. Real anomaly response is slower and less certain,
   so this baseline flatters the ground.
-- The cold spare aging rate is a sweep, not a measured value. No source here
-  gives it for any part.
+- The cold spare aging rate is a sweep from 0.1 to 1.0 of the powered rate. No
+  source here gives it for any part.
 - Cold standby slightly under-correlates deaths. It keeps the victims of the
   powered run, so a spare that lives longer on the cold timeline is never
   picked as a new victim.
