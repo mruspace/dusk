@@ -330,7 +330,7 @@ fn ground_chart(t: &Theme, pts: &[GroundPoint]) -> String {
     );
     s += "<text class=\"title\" x=\"0\" y=\"24\">What autonomy adds, by how long ground support lasts</text>";
     s += "<text class=\"sub\" x=\"0\" y=\"47\">Shrinking quorum vs fixed TMR with a ground team that commands the same fallback. At 0, there is none.</text>";
-    s += "<text class=\"sub\" x=\"0\" y=\"66\">A slow answer costs little. 1 day and 6 months give the same result. Band: 95% CI.</text>";
+    s += "<text class=\"sub\" x=\"0\" y=\"66\">The ground's command comes 30 days late here. 1 day and 6 months give the same result. Band: 95% CI.</text>";
 
     for i in 0..=4 {
         let v = lo + (hi - lo) * i as f64 / 4.0;
