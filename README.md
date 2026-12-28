@@ -12,7 +12,7 @@
 A Monte Carlo of redundancy policies on hardware that only ever decays. Part of
 [Mru](https://mru.space).
 
-Classic triple modular redundancy [[1]](#references)[[2]](#references)[[3]](#references) has a fixed threshold. Three processors vote,
+Classic triple modular redundancy (TMR) [[1]](#references)[[2]](#references)[[3]](#references) has a fixed threshold. Three processors vote,
 two can still detect a disagreement, and one cannot outvote anything, so the
 system stops. On a mission with no repairs and no ground team in reach, that
 throws away the last processor's whole remaining life.
@@ -145,9 +145,10 @@ missions (95% CI 86.6% to 87.8%) deliver at least one wrong result.
 switchover. One processor is powered and the others are not. When the active
 one dies, the next is switched on in index order, and the active one
 self-checks, as in standby simplex. Here it has three strings, on the same
-hardware as TMR. An unpowered spare ages more slowly than a powered one, and
-the sweep covers that rate. A rate of 1.0 means a cold spare ages
-as fast as a powered one, which makes cold standby the same as standby simplex.
+hardware as TMR. An unpowered spare ages more slowly than a powered one. The
+chart sweeps its aging rate from 0.1 to 1.0 of the powered rate. A rate of 1.0
+means a cold spare ages as fast as a powered one, which makes cold standby the
+same as standby simplex.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/cold-aging-dark.svg">
@@ -278,7 +279,7 @@ cargo test --release
 ```
 
 No dependencies. On a 10-core Apple M4 laptop the default run takes about 4
-seconds, `--ground` about 13, and `--sweep` and `charts` about 2 minutes each.
+seconds, `--ground` about 12, and `--sweep` and `charts` about 2 minutes each.
 Results depend only on the seed, never on the thread count.
 
 Without `--cold-aging`, the report shows cold standby at both ends of the
@@ -425,9 +426,9 @@ The same quorum program ran in orbit on ESA's OPS-SAT PRETTY on October 18,
 payload processor with faults from a schedule. On October 28, 2026, the same
 decision core ran there as an F´ deployment (v0.7.0), each replica a process
 of its own, with a real process kill. On November 20, 2026, a fourth run
-(v0.9.0) added automatic resets, sensor selection and a cFS application, all
-under simulated faults, and 173 real bit flips made by software, with 0 wrong
-results in every segment
+(v0.9.0) added automatic resets, sensor selection and an application of
+NASA's core Flight System (cFS), all under simulated faults, and 173 real bit
+flips made by software, with 0 wrong results in every segment
 ([results](https://github.com/mruspace/flight/blob/main/docs/opssat.md)).
 Those runs check the program on a flight processor. The first two watched for
 real upsets for 227 s and 136 s and saw zero. The 1.34x figure comes from the
@@ -439,7 +440,7 @@ Dusk's parameters are **illustrative**. They are plausible orders of
 magnitude. The claim is the shape of the trade and the sweep shows where it
 holds.
 
-Other simplifications:
+The model makes these simplifications:
 
 - A day is the unit of work. Nothing inside a day is modeled.
 - Two or more upsets in a vote are always caught as a split. A real voter can
@@ -451,7 +452,7 @@ Other simplifications:
   its command always works. Real anomaly response is slower and less certain,
   so this baseline flatters the ground.
 - The cold spare aging rate is a sweep from 0.1 to 1.0 of the powered rate. No
-  source here gives it for any part.
+  source here gives a measured rate for any part.
 - Cold standby slightly under-correlates deaths. It keeps the victims of the
   powered run, so a spare that lives longer on the cold timeline is never
   picked as a new victim.
